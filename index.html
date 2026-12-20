@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Futbol Viktorina</title>
+<meta name="claude:search" content="Futbol viktorina: klublar, futbolchilar, Jahon chempionatlari va Oltin to’p bo’yicha ko’p savolli test o’yini. Animatsiyalar, taymer, seriya va konfetti bilan. Football quiz game in Uzbek.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#0b3d2a;--bg2:#06241a;--card:#ffffff14;--ln:#ffffff2a;--tx:#f4fff8;--ac:#ffd23f;--ok:#22c55e;--no:#ef4444}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg2);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:radial-gradient(circle at 50% -10%,#14804f 0,var(--bg) 45%,var(--bg2) 100%);background-attachment:fixed;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 40px}
+.screen{display:none;animation:in .5s ease both}.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+h1{font-size:2rem;margin:.2em 0;text-align:center}
+.sub{text-align:center;opacity:.8;margin:0 0 18px}
+.ball{font-size:84px;text-align:center;animation:bounce 1.1s infinite cubic-bezier(.3,.7,.4,1);display:block}
+.shadow{width:70px;height:10px;background:#0006;border-radius:50%;margin:0 auto 14px;animation:sh 1.1s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-46px) rotate(180deg)}}
+@keyframes sh{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(.5);opacity:.2}}
+.btn{display:block;width:100%;padding:15px;margin:10px 0;border:1px solid var(--ln);border-radius:14px;background:var(--card);color:var(--tx);font-size:1rem;font-weight:600;cursor:pointer;text-align:left;transition:transform .15s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);background:#ffffff26}
+.btn.pri{background:var(--ac);color:#222;text-align:center;border:0;font-size:1.1rem}
+.btn.pri:hover{background:#ffe082}
+.row{display:flex;gap:10px}.row .btn{text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:10px}
+.pill{background:var(--card);border:1px solid var(--ln);border-radius:99px;padding:6px 12px;font-size:.9rem}
+.bar{height:8px;border-radius:99px;background:#ffffff22;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:100%;background:var(--ac);transition:width .4s}
+#tm i{background:linear-gradient(90deg,var(--no),var(--ac),var(--ok));background-size:300% 100%;transition:none}
+.q{font-size:1.25rem;font-weight:700;line-height:1.35;margin:18px 0;padding:18px;background:var(--card);border:1px solid var(--ln);border-radius:16px;animation:pop .45s ease both}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateX(30px)}to{opacity:1;transform:none}}
+.opt{opacity:0;animation:up .4s ease forwards}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#052e16;animation:pulse .5s}
+.btn.no{background:var(--no);border-color:var(--no);animation:shake .45s}
+@keyframes pulse{50%{transform:scale(1.04)}}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.btn:disabled{cursor:default}
+.fire{display:inline-block;animation:pulse 0.6s infinite}
+.big{font-size:4rem;text-align:center;font-weight:800;color:var(--ac)}
+.stars{font-size:2.6rem;text-align:center;letter-spacing:6px}
+.stars span{display:inline-block;animation:star .6s both}
+@keyframes star{from{transform:scale(0) rotate(-180deg)}to{transform:none}}
+#cv{position:fixed;inset:0;pointer-events:none;z-index:20}
+.plus{position:fixed;font-weight:800;color:var(--ac);font-size:1.6rem;pointer-events:none;animation:fl 1s forwards;z-index:30}
+@keyframes fl{to{transform:translateY(-70px);opacity:0}}
+select.btn{appearance:auto}select.btn option{color:#111}
+#ll{display:flex}#ll .btn{padding:9px 4px;font-size:.82rem;text-align:center}
+.btn.gone{visibility:hidden}#fm{display:none}
+.goal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:25;animation:gf 1.6s forwards}
+.gn{font-size:120px}.gb{position:absolute;font-size:46px;animation:gk 1s ease-in forwards}
+.gt{position:absolute;top:20%;font-size:3rem;font-weight:900;color:var(--ac);text-shadow:0 4px 0 #0008;animation:gp .6s .4s both}
+@keyframes gk{from{transform:translateY(280px) scale(1.7)}to{transform:translateY(-8px) scale(.6)}}
+@keyframes gf{75%{opacity:1}to{opacity:0}}@keyframes gp{from{transform:scale(0) rotate(-20deg)}to{transform:none}}
+.lbi{display:flex;justify-content:space-between;padding:6px 12px;margin:4px 0;background:var(--card);border-radius:10px;font-size:.9rem}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div class="wrap">
+
+<div class="screen on" id="s0">
+  <span class="ball">⚽</span><div class="shadow"></div>
+  <h1>Futbol Viktorina</h1>
+  <p class="sub">Savollar bazasi: <b id="cnt">0</b> ta savol • har safar yangi javob variantlari</p>
+  <div class="pill" id="lvl" style="text-align:center;margin-bottom:10px"></div>
+  <select class="btn" id="ft"><option value="all">📚 Mavzu: hammasi</option><option value="klub">🏟️ Klublar</option><option value="futbolchi">👟 Futbolchilar</option><option value="jahon">🏆 Jahon, Yevropa, Chempionlar ligasi</option><option value="uzb">🇺🇿 O’zbekiston futboli</option><option value="umumiy">⚽ Umumiy va to’g’ri/noto’g’ri</option></select>
+  <select class="btn" id="fd2"><option value="all">🎚️ Qiyinlik: aralash</option><option value="0">🟢 Oson</option><option value="1">🟡 O’rta</option><option value="2">🔴 Qiyin</option></select>
+  <select class="btn" id="fm"><option value="n">🎮 Oddiy (3 jon)</option><option value="v">👥 1 vs 1 (ikki kishi)</option><option value="d">📅 Kunlik chaqiriq (10 savol)</option></select>
+  <button class="btn" style="display:none" onclick="CFG.snd=!CFG.snd;this.textContent=CFG.snd?'🔊 Ovoz yoqilgan':'🔇 Ovoz o’chirilgan'">🔊 Ovoz yoqilgan</button>
+  <div id="lbm"></div>
+  <button class="btn" onclick="go(10)">⚡ Tezkor — 10 savol</button>
+  <button class="btn" onclick="go(25)">🏃 O’rta — 25 savol</button>
+  <button class="btn" onclick="go(50)">🏆 Marafon — 50 savol</button>
+  <p class="sub" style="font-size:.85rem">Har savolga 15 soniya. To’g’ri javoblar seriyasi qo’shimcha ball beradi!</p>
+</div>
+
+<div class="screen" id="s1">
+  <div class="top"><span class="pill" id="pg">1/10</span><span class="pill">⭐ <b id="sc">0</b></span><span class="pill"><span class="fire">🔥</span> <b id="st">0</b></span></div>
+  <div class="bar" id="pb"><i></i></div>
+  <div class="bar" id="tm"><i></i></div>
+  <div class="row" id="ll"><button class="btn" id="lh" onclick="ll('h')">✂️ 50/50</button><button class="btn" id="lt" onclick="ll('t')">⏱️ +10 soniya</button><button class="btn" id="ls" onclick="ll('s')">⏭️ O’tkazish</button></div>
+  <div class="top" style="margin-top:10px"><span id="lv"></span><span id="pl"></span></div>
+  <div class="q" id="q"></div>
+  <div id="ops"></div>
+</div>
+
+<div class="screen" id="s2">
+  <h1>Natija</h1>
+  <div class="stars" id="stars"></div>
+  <div class="big" id="fs">0</div>
+  <p class="sub" id="fd"></p>
+  <div id="lb"></div>
+  <button class="btn pri" onclick="go(N)">🔁 Yana o’ynash</button>
+  <button class="btn" onclick="show(0)" style="text-align:center">🏠 Bosh menyu</button>
+</div>
+
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function mk(q,a,pool){const w=sh([...new Set(pool)].filter(x=>x!==a)).slice(0,3);return{q,a,o:sh([a,...w])}}
+
+// Klublar: nom|mamlakat|stadion|shahar
+const CL=("Real Madrid|Ispaniya|Santyago Bernabeu|Madrid;Barselona|Ispaniya|Camp Nou|Barselona;Atletiko Madrid|Ispaniya|Metropolitano|Madrid;Manchester Yunayted|Angliya|Old Trafford|Manchester;Manchester Siti|Angliya|Etihad|Manchester;Liverpul|Angliya|Anfield|Liverpul;Arsenal|Angliya|Emirates|London;Chelsi|Angliya|Stamford Bridge|London;Tottenxem|Angliya|Tottenham Hotspur Stadium|London;Yuventus|Italiya|Allianz Stadium|Turin;Milan|Italiya|San Siro|Milan;Inter|Italiya|San Siro|Milan;Roma|Italiya|Olimpiko|Rim;Napoli|Italiya|Diego Maradona|Neapol;Bavariya|Germaniya|Allianz Arena|Myunxen;Borussiya Dortmund|Germaniya|Signal Iduna Park|Dortmund;PSJ|Fransiya|Parc des Princes|Parij;Marsel|Fransiya|Velodrom|Marsel;Ajaks|Niderlandiya|Johan Cruyff Arena|Amsterdam;Benfika|Portugaliya|Da Luz|Lissabon;Porto|Portugaliya|Dragao|Porto;Galatasaray|Turkiya|RAMS Park|Istanbul;Boka Juniors|Argentina|La Bombonera|Buenos-Ayres;River Plate|Argentina|Monumental|Buenos-Ayres;Flamengo|Braziliya|Maracana|Rio-de-Janeyro;Paxtakor|O’zbekiston|Markaziy stadion|Toshkent;Bunyodkor|O’zbekiston|Bunyodkor stadioni|Toshkent").split(";").map(s=>s.split("|"));
+// Futbolchilar: ism|mamlakat|klub|pozitsiya
+const PL=("Lionel Messi|Argentina|Barselona|Hujumchi;Cristiano Ronaldo|Portugaliya|Real Madrid|Hujumchi;Neymar|Braziliya|Santos|Hujumchi;Kilian Mbappe|Fransiya|PSJ|Hujumchi;Erling Haaland|Norvegiya|Manchester Siti|Hujumchi;Mohamed Salah|Misr|Liverpul|Hujumchi;Robert Lewandovski|Polsha|Bavariya|Hujumchi;Luka Modrich|Xorvatiya|Real Madrid|Yarim himoyachi;Kevin De Bruyne|Belgiya|Manchester Siti|Yarim himoyachi;Andres Iniesta|Ispaniya|Barselona|Yarim himoyachi;Xavi|Ispaniya|Barselona|Yarim himoyachi;Zinedin Zidan|Fransiya|Real Madrid|Yarim himoyachi;Andrea Pirlo|Italiya|Milan|Yarim himoyachi;Paul Pogba|Fransiya|Yuventus|Yarim himoyachi;Toni Kroos|Germaniya|Real Madrid|Yarim himoyachi;Sergio Ramos|Ispaniya|Real Madrid|Himoyachi;Virgil van Dijk|Niderlandiya|Liverpul|Himoyachi;Paolo Maldini|Italiya|Milan|Himoyachi;Fabio Kannavaro|Italiya|Yuventus|Himoyachi;Karles Puyol|Ispaniya|Barselona|Himoyachi;Rio Ferdinand|Angliya|Manchester Yunayted|Himoyachi;Dani Alves|Braziliya|Barselona|Himoyachi;Marselo|Braziliya|Real Madrid|Himoyachi;Manuel Neuer|Germaniya|Bavariya|Darvozabon;Jianluidji Buffon|Italiya|Yuventus|Darvozabon;Iker Kasilyas|Ispaniya|Real Madrid|Darvozabon;Piter Shmeyxel|Daniya|Manchester Yunayted|Darvozabon;Thibaut Courtois|Belgiya|Real Madrid|Darvozabon;Alisson|Braziliya|Liverpul|Darvozabon;Ronaldinyo|Braziliya|Barselona|Hujumchi;Ronaldo Nazario|Braziliya|Inter|Hujumchi;Diego Maradona|Argentina|Napoli|Hujumchi;Pele|Braziliya|Santos|Hujumchi;Tyerri Anri|Fransiya|Arsenal|Hujumchi;Garri Keyn|Angliya|Tottenxem|Hujumchi;Zlatan Ibragimovich|Shvetsiya|Milan|Hujumchi;Luis Suares|Urugvay|Barselona|Hujumchi;Karim Benzema|Fransiya|Real Madrid|Hujumchi;Vinisius Junior|Braziliya|Real Madrid|Hujumchi;Jude Bellingem|Angliya|Real Madrid|Yarim himoyachi;Lamin Yamal|Ispaniya|Barselona|Hujumchi;Eldor Shomurodov|O’zbekiston|Roma|Hujumchi;Server Djeparov|O’zbekiston|Paxtakor|Yarim himoyachi;Odil Ahmedov|O’zbekiston|Bunyodkor|Yarim himoyachi").split(";").map(s=>s.split("|"));
+// Jahon chempionatlari: yil|g’olib|mezbon
+const WC=("1930|Urugvay|Urugvay;1934|Italiya|Italiya;1938|Italiya|Fransiya;1950|Urugvay|Braziliya;1954|G’arbiy Germaniya|Shveytsariya;1958|Braziliya|Shvetsiya;1962|Braziliya|Chili;1966|Angliya|Angliya;1970|Braziliya|Meksika;1974|G’arbiy Germaniya|Germaniya;1978|Argentina|Argentina;1982|Italiya|Ispaniya;1986|Argentina|Meksika;1990|G’arbiy Germaniya|Italiya;1994|Braziliya|AQSH;1998|Fransiya|Fransiya;2002|Braziliya|Yaponiya va Janubiy Koreya;2006|Italiya|Germaniya;2010|Ispaniya|Janubiy Afrika;2014|Germaniya|Braziliya;2018|Fransiya|Rossiya;2022|Argentina|Qatar").split(";").map(s=>s.split("|"));
+// Oltin to’p: yil|g’olib
+const BO=("2005|Ronaldinyo;2006|Fabio Kannavaro;2007|Kaka;2008|Cristiano Ronaldo;2009|Lionel Messi;2010|Lionel Messi;2011|Lionel Messi;2012|Lionel Messi;2013|Cristiano Ronaldo;2014|Cristiano Ronaldo;2015|Lionel Messi;2016|Cristiano Ronaldo;2017|Cristiano Ronaldo;2018|Luka Modrich;2019|Lionel Messi;2021|Lionel Messi;2022|Karim Benzema;2023|Lionel Messi;2024|Rodri").split(";").map(s=>s.split("|"));
+// Umumiy: savol|to’g’ri|noto’g’ri1,2,3
+const GN=("Maydonda har jamoadan nechta o’yinchi o’ynaydi?|11|9,10,12;O’yinning asosiy vaqti necha daqiqa?|90|80,100,120;Jahon chempionati necha yilda bir marta o’tkaziladi?|4|2,3,5;Qizil kartochka nimani bildiradi?|Maydondan chetlatish|Ogohlantirish,Almashtirish,Penalti;Jahon chempionatlarida eng ko’p gol urgan futbolchi kim?|Miroslav Kloze|Pele,Ronaldo Nazario,Lionel Messi;Chempionlar ligasini eng ko’p yutgan klub qaysi?|Real Madrid|Milan,Liverpul,Bavariya;Oltin to’pni eng ko’p yutgan futbolchi kim?|Lionel Messi|Cristiano Ronaldo,Mishel Platini,Yohan Kruyf;UEFA bosh qarorgohi qaysi shaharda?|Nyon|Parij,London,Rim;Qaysi mamlakat Jahon chempionatini eng ko’p yutgan?|Braziliya|Germaniya,Italiya,Argentina;Penalti nuqtasi darvozadan necha metr uzoqlikda?|11|9,12,13").split(";").map(s=>s.split("|"));
+
+const countries=[...new Set([...CL.map(x=>x[1]),...PL.map(x=>x[1])])];
+const stadiums=CL.map(x=>x[2]),cities=[...new Set(CL.map(x=>x[3]))],clubs=CL.map(x=>x[0]);
+const pos=["Darvozabon","Himoyachi","Yarim himoyachi","Hujumchi"];
+const hosts=[...new Set(WC.map(x=>x[2]))],winners=[...new Set(WC.map(x=>x[1]))];
+const boN=[...new Set(BO.map(x=>x[1]))],plN=PL.map(x=>x[0]);
+const bank=[];let TG="klub";const _bp=bank.push.bind(bank);
+bank.push=f=>{const q=f().q;f.t=TG;f.d=/stadion|mezbon|Qaysi futbolchi|shahar|Yevro|Kubogi/.test(q)?2:/pozitsiya|Oltin|g’olib|klub bilan/.test(q)?1:0;return _bp(f)};
+CL.forEach(c=>{
+  bank.push(()=>mk(`${c[0]} klubi qaysi mamlakatda joylashgan?`,c[1],countries));
+  bank.push(()=>mk(`${c[0]} klubi qaysi shaharda joylashgan?`,c[3],cities));
+  bank.push(()=>mk(`${c[0]} klubining uy stadioni qaysi?`,c[2],stadiums));
+  if(CL.filter(x=>x[2]===c[2]).length==1) bank.push(()=>mk(`${c[2]} stadioni qaysi klubga tegishli?`,c[0],clubs));
+});
+TG="futbolchi";PL.forEach(p=>{
+  bank.push(()=>mk(`Qaysi futbolchi ${p[3].toLowerCase()} pozitsiyasida o’ynagan?`,p[0],PL.filter(x=>x[3]!==p[3]).map(x=>x[0])));
+  bank.push(()=>mk(`${p[0]} qaysi mamlakat futbolchisi?`,p[1],countries));
+  bank.push(()=>mk(`${p[0]} qaysi klub bilan mashhur bo’lgan?`,p[2],clubs));
+  bank.push(()=>mk(`${p[0]} qaysi pozitsiyada o’ynagan?`,p[3],pos));
+  bank.push(()=>mk(`Qaysi futbolchi ${p[1]} terma jamoasi uchun o’ynagan?`,p[0],PL.filter(x=>x[1]!==p[1]).map(x=>x[0])));
+});
+TG="jahon";WC.forEach(w=>{
+  bank.push(()=>mk(`${w[0]}-yilgi Jahon chempionatida kim g’olib bo’lgan?`,w[1],winners));
+  bank.push(()=>mk(`${w[0]}-yilgi Jahon chempionatiga qaysi mamlakat mezbonlik qilgan?`,w[2],hosts));
+});
+BO.forEach(b=>bank.push(()=>mk(`${b[0]}-yilda Oltin to’pni kim yutgan?`,b[1],boN)));
+TG="umumiy";GN.forEach(g=>bank.push(()=>{const w=g[2].split(",");return{q:g[0],a:g[1],o:sh([g[1],...w])}}));
+TG="jahon";
+const EU="1984|Fransiya;1988|Niderlandiya;1992|Daniya;1996|Germaniya;2000|Fransiya;2004|Gretsiya;2008|Ispaniya;2012|Ispaniya;2016|Portugaliya;2020|Italiya;2024|Ispaniya".split(";").map(s=>s.split("|"));
+const CF="2010|Inter;2011|Barselona;2012|Chelsi;2013|Bavariya;2014|Real Madrid;2015|Barselona;2016|Real Madrid;2017|Real Madrid;2018|Real Madrid;2019|Liverpul;2020|Bavariya;2021|Chelsi;2022|Real Madrid;2023|Manchester Siti;2024|Real Madrid;2025|PSJ".split(";").map(s=>s.split("|"));
+EU.forEach(e=>bank.push(()=>mk(`${e[0]}-yilgi Yevropa chempionatida kim g’olib bo’lgan?`,e[1],EU.map(x=>x[1]).concat(["Angliya","Chexiya","Rossiya"]))));
+CF.forEach(e=>bank.push(()=>mk(`${e[0]}-yilgi Chempionlar ligasi finalida kim g’olib bo’lgan?`,e[1],CF.map(x=>x[1]).concat(["Atletiko Madrid","Yuventus","Manchester Yunayted"]))));
+TG="klub";
+[["Premier-liga","Angliya"],["La Liga","Ispaniya"],["Seriya A","Italiya"],["Bundesliga","Germaniya"],["Liga 1","Fransiya"],["Eredivisie","Niderlandiya"],["Super Lig","Turkiya"]].forEach(l=>bank.push(()=>mk(`${l[0]} qaysi mamlakat chempionati?`,l[1],countries)));
+CL.forEach(c=>bank.push(()=>mk(`Quyidagilardan qaysi klub ${c[1]}da joylashgan?`,c[0],CL.filter(x=>x[1]!==c[1]).map(x=>x[0]))));
+TG="uzb";
+("O’zbekiston terma jamoasi birinchi marta qaysi Jahon chempionatiga yo’llanma olgan?|2026|2018,2022,2014;Osiyoning yilning eng yaxshi futbolchisi deb tan olingan o’zbek futbolchisi kim?|Server Djeparov|Odil Ahmedov,Eldor Shomurodov,Maksim Shatskix;Braziliyalik Rivaldo o’zbek klublaridan qaysi birida o’ynagan?|Bunyodkor|Paxtakor,Nasaf,Lokomotiv;O’zbekiston terma jamoasining laqabi nima?|Oq bo’rilar|Ko’k burgutlar,Qizil sherlar,Yashil yo’lbarslar;2011-yilgi Osiyo kubogida O’zbekiston nechanchi o’rinni egallagan?|4-o’rin|1-o’rin,2-o’rin,3-o’rin;2018-yilgi U-23 Osiyo chempionatida kim g’olib bo’lgan?|O’zbekiston|Yaponiya,Janubiy Koreya,Saudiya Arabistoni;O’zbekiston Superligasining eng ko’p chempioni qaysi klub?|Paxtakor|Bunyodkor,Nasaf,Navbahor;Paxtakor klubi qaysi shaharda joylashgan?|Toshkent|Samarqand,Buxoro,Namangan;O’zbekiston poytaxti qaysi shahar?|Toshkent|Samarqand,Andijon,Farg’ona").split(";").map(s=>s.split("|")).forEach(g=>bank.push(()=>({q:g[0],a:g[1],o:sh([g[1],...g[2].split(",")])})));
+TG="umumiy";
+("Darvozabon jarima maydonida to’pni qo’li bilan ushlashi mumkin.|1;Ofsayd holatida urilgan gol hisoblanadi.|0;Jahon chempionati har 2 yilda bir marta o’tkaziladi.|0;Yuventus Italiya klubi.|1;Lionel Messi Real Madridda o’ynagan.|0;Braziliya Jahon chempionatini 5 marta yutgan.|1;Penalti 16 metrdan zarb qilinadi.|0;Diego Maradona Argentina terma jamoasida o’ynagan.|1;Bavariya Fransiya klubi.|0;Sariq kartochka ogohlantirishni bildiradi.|1;Maydon o’yinchisi to’pni qo’li bilan olishi mumkin.|0;Cristiano Ronaldo Portugaliya terma jamoasida o’ynagan.|1;2022-yilgi Jahon chempionatini Argentina yutgan.|1").split(";").map(s=>s.split("|")).forEach(g=>bank.push(()=>({q:"To’g’ri yoki noto’g’ri: "+g[0],a:g[1]=="1"?"To’g’ri":"Noto’g’ri",o:["To’g’ri","Noto’g’ri"]})));
+("Futbol vatani qaysi mamlakat hisoblanadi?|Angliya|Braziliya,Italiya,Germaniya;Diego Maradonaning “Xudo qo’li” goli qaysi yilgi chempionatda bo’lgan?|1986|1978,1990,1994;2022-yilgi Jahon chempionati finalida kim xet-trik qilgan?|Kilian Mbappe|Lionel Messi,Olivier Jiru,Angel Di Mariya;Chempionlar ligasida eng ko’p gol urgan futbolchi kim?|Cristiano Ronaldo|Lionel Messi,Robert Lewandovski,Karim Benzema;Real Madrid va Barselona o’yini qanday nomlanadi?|El Klasiko|Derbi della Madonnina,Der Klassiker,Old Firm").split(";").map(s=>s.split("|")).forEach(g=>bank.push(()=>({q:g[0],a:g[1],o:sh([g[1],...g[2].split(",")])})));
+$("cnt").textContent=bank.length;
+
+let N=10,Q=[],i=0,score=0,streak=0,ok=0,tmr=null,tl=15,locked=false,seen=[];
+function show(n){document.querySelectorAll(".screen").forEach((s,k)=>s.classList.toggle("on",k==n))}
+function go(n){
+  N=n;score=0;streak=0;ok=0;i=0;
+  if(seen.length+n>bank.length)seen=[];
+  const pool=sh(bank.map((_,k)=>k).filter(k=>!seen.includes(k))).slice(0,n);
+  seen.push(...pool);Q=pool.map(k=>bank[k]());
+  show(1);next();
+}
+function next(){
+  if(i>=N)return end();
+  locked=false;const q=Q[i];
+  $("pg").textContent=`${i+1}/${N}`;$("sc").textContent=score;$("st").textContent=streak;
+  $("pb").firstElementChild.style.width=(i/N*100)+"%";
+  const qe=$("q");qe.style.animation="none";qe.offsetHeight;qe.style.animation="";qe.textContent=q.q;
+  $("ops").innerHTML="";
+  q.o.forEach((t,k)=>{const b=document.createElement("button");b.className="btn opt";b.style.animationDelay=(k*0.09+.15)+"s";b.textContent=t;b.onclick=()=>pick(b,t);$("ops").appendChild(b)});
+  tl=15;clearInterval(tmr);const bar=$("tm").firstElementChild;bar.style.width="100%";
+  const t0=Date.now();
+  tmr=setInterval(()=>{const l=15-(Date.now()-t0)/1000;tl=l;bar.style.width=Math.max(0,l/15*100)+"%";bar.style.backgroundPosition=(100-l/15*100)+"% 0";if(l<=0){clearInterval(tmr);pick(null,null)}},100);
+}
+function pick(btn,t){
+  if(locked)return;locked=true;clearInterval(tmr);
+  const q=Q[i];
+  [...$("ops").children].forEach(b=>{b.disabled=true;if(b.textContent===q.a)b.classList.add("ok")});
+  if(t===q.a){
+    ok++;streak++;const pts=100+Math.round(Math.max(0,tl)*6)+Math.min(streak-1,5)*20;score+=pts;
+    boom(btn);float(btn,"+"+pts);
+  }else{streak=0;if(btn)btn.classList.add("no")}
+  $("sc").textContent=score;$("st").textContent=streak;
+  setTimeout(()=>{i++;next()},1400);
+}
+function end(){
+  show(2);clearInterval(tmr);
+  const r=ok/N,n=r>=.9?3:r>=.6?2:r>=.3?1:0;
+  $("stars").innerHTML=[0,1,2].map(k=>`<span style="animation-delay:${k*.35+.2}s">${k<n?"⭐":"☆"}</span>`).join("");
+  $("fd").textContent=`${N} savoldan ${ok} tasi to’g’ri (${Math.round(r*100)}%)`+(n==3?" — Haqiqiy chempion! 🏆":n==2?" — Juda yaxshi! 👏":n==1?" — Yomon emas, davom eting!":" — Mashq qilib, qayta urinib ko’ring!");
+  const el=$("fs"),t0=performance.now();
+  (function c(t){const p=Math.min(1,(t-t0)/1200);el.textContent=Math.round(score*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(c)})(t0);
+  if(n>=2)boom(null,true);
+}
+function float(b,txt){if(!b)return;const r=b.getBoundingClientRect(),e=document.createElement("div");e.className="plus";e.textContent=txt;e.style.left=(r.right-70)+"px";e.style.top=r.top+"px";document.body.appendChild(e);setTimeout(()=>e.remove(),1000)}
+const cv=$("cv"),cx=cv.getContext("2d");let P=[],run=false;
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener("resize",rs);
+function boom(b,big){
+  let x=innerWidth/2,y=innerHeight/3;
+  if(b){const r=b.getBoundingClientRect();x=r.left+r.width/2;y=r.top+r.height/2}
+  const n=big?160:45,cols=["#ffd23f","#22c55e","#ffffff","#38bdf8","#f472b6"];
+  for(let k=0;k<n;k++){const a=Math.random()*6.28,s=(big?4:3)+Math.random()*6;P.push({x:big?Math.random()*innerWidth:x,y:big?-10:y,vx:big?(Math.random()-.5)*3:Math.cos(a)*s,vy:big?2+Math.random()*3:Math.sin(a)*s-3,c:cols[k%5],l:90+Math.random()*40,w:5+Math.random()*5})}
+  if(!run){run=true;requestAnimationFrame(loop)}
+}
+function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  P=P.filter(p=>p.l>0);
+  P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.18;p.l--;cx.globalAlpha=Math.min(1,p.l/30);cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.w,p.w*.6)});
+  if(P.length)requestAnimationFrame(loop);else{run=false;cx.clearRect(0,0,cv.width,cv.height)}
+}
+/* === Yangi imkoniyatlar === */
+const IC={klub:"🏟️",futbolchi:"👟",jahon:"🏆",uzb:"🇺🇿",umumiy:"⚽"};
+const LS={g(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let CFG={snd:true,m:"n",t:"all",d:"all"},LV=3,AUX={},V=[0,0],T0=0,LIM=15,xp=LS.g("xp",0),AC,lastS=0;
+function tone(f,d,ty,del,v){return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+(del||0);o.type=ty||"sine";o.frequency.value=f;g.gain.setValueAtTime(v||.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const snd={ok(){[523,659,784,1047].forEach((f,k)=>tone(f,.18,"triangle",k*.09))},no(){tone(160,.4,"sawtooth",0,.12);tone(120,.4,"sawtooth",.15,.12)},wh(){tone(2400,.12,"square",0,.05);tone(2600,.25,"square",.14,.05)},tick(){tone(900,.05,"square",0,.04)},fan(){[392,523,659,784,1047].forEach((f,k)=>tone(f,.25,"triangle",k*.12))}};
+const LVL=[[0,"Havaskor"],[1000,"Yarim professional"],[5000,"Professional"],[15000,"Afsona"]];
+const lvl=x=>LVL.filter(l=>x>=l[0]).pop()[1];
+function lbHtml(){const t=LS.g("top",[]);return t.length?'<p class="sub" style="margin:10px 0 4px">🏅 Eng yaxshi natijalar</p>'+t.map((r,k)=>`<div class="lbi"><span>${k+1}. ${r[1]}</span><b>${r[0]}</b></div>`).join(""):""}
+function menu(){$("lvl").textContent=`🎖️ Daraja: ${lvl(xp)} • XP: ${xp}`;$("lbm").innerHTML=lbHtml()}
+const _sh=show;show=n=>{_sh(n);if(n==0)menu()};menu();
+function go(n){
+ N=n;CFG.t=$("ft").value;CFG.d=$("fd2").value;CFG.m=$("fm").value;
+ score=0;streak=0;ok=0;i=0;LV=3;AUX={h:1,t:1,s:1};V=[0,0];
+ const all=bank.map((_,k)=>k);
+ let idx=all.filter(k=>(CFG.t=="all"||bank[k].t==CFG.t)&&(CFG.d=="all"||bank[k].d==CFG.d));
+ if(idx.length<N)idx=all.filter(k=>CFG.t=="all"||bank[k].t==CFG.t);
+ if(CFG.m=="d"){N=10;let s=0;for(const c of new Date().toISOString().slice(0,10))s=(s*31+c.charCodeAt(0))>>>0;const r=()=>(s=(s*1664525+1013904223)>>>0)/4294967296;idx=all.map(k=>[r(),k]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,10)}
+ else{let f=idx.filter(k=>!seen.includes(k));if(f.length<Math.min(N,idx.length)){seen=[];f=idx}idx=sh(f).slice(0,N)}
+ N=Math.min(N,idx.length);seen.push(...idx);Q=idx.map(k=>({...bank[k](),t:bank[k].t}));
+ $("ll").style.display=CFG.m=="d"?"flex":"none";
+ show(1);snd.wh();next();
+}
+function next(){
+ if(i>=N||LV<=0)return end();
+ locked=false;const q=Q[i],vs=CFG.m=="v";
+ $("pg").textContent=`${i+1}/${N}`;$("sc").textContent=vs?V.join(" : "):score;$("st").textContent=streak;
+ $("lv").textContent=vs?"":"❤️".repeat(LV)+"🖤".repeat(3-LV);
+ $("pl").textContent=vs?`👤 ${i%2+1}-o’yinchi navbati`:"";
+ $("pb").firstElementChild.style.width=(i/N*100)+"%";
+ const qe=$("q");qe.style.animation="none";qe.offsetHeight;qe.style.animation="";qe.textContent=(IC[q.t]||"⚽")+" "+q.q;
+ $("ops").innerHTML="";
+ q.o.forEach((t,k)=>{const b=document.createElement("button");b.className="btn opt";b.style.animationDelay=(k*.09+.15)+"s";b.textContent=t;b.onclick=()=>pick(b,t);$("ops").appendChild(b)});
+ ["h","t","s"].forEach(k=>$("l"+k).disabled=!AUX[k]);
+ LIM=15;T0=Date.now();clearInterval(tmr);const bar=$("tm").firstElementChild;bar.style.width="100%";
+ tmr=setInterval(()=>{tl=LIM-(Date.now()-T0)/1000;bar.style.width=Math.min(100,Math.max(0,tl/15*100))+"%";bar.style.backgroundPosition=(100-Math.min(100,tl/15*100))+"% 0";if(tl<5&&Math.floor(tl)!=lastS){lastS=Math.floor(tl);snd.tick()}if(tl<=0){clearInterval(tmr);pick(null,null)}},100);
+}
+function ll(k){
+ if(locked||!AUX[k]||CFG.m!="d")return;AUX[k]=0;$("l"+k).disabled=true;const q=Q[i];
+ if(k=="h")sh([...$("ops").children].filter(b=>b.textContent!==q.a)).slice(0,2).forEach(b=>{b.disabled=true;b.classList.add("gone")});
+ if(k=="t")LIM+=10;
+ if(k=="s"){locked=true;clearInterval(tmr);i++;next()}
+}
+function goal(){const g=document.createElement("div");g.className="goal";g.innerHTML='<div class="gt">GOOOL!</div><div class="gn">🥅</div><div class="gb">⚽</div>';document.body.appendChild(g);setTimeout(()=>g.remove(),1600)}
+function pick(btn,t){
+ if(locked)return;locked=true;clearInterval(tmr);
+ const q=Q[i],vs=CFG.m=="v",right=t===q.a;
+ [...$("ops").children].forEach(b=>{b.disabled=true;if(b.textContent===q.a)b.classList.add("ok")});
+ if(right){ok++;streak++;const pts=100+Math.round(Math.max(0,tl)*6)+Math.min(streak-1,5)*20;if(vs)V[i%2]+=pts;else score+=pts;boom(btn);float(btn,"+"+pts);snd.ok();goal()}
+ else{streak=0;if(btn)btn.classList.add("no");if(!vs)LV--;snd.no()}
+ $("sc").textContent=vs?V.join(" : "):score;$("st").textContent=streak;$("lv").textContent=vs?"":"❤️".repeat(Math.max(0,LV))+"🖤".repeat(3-Math.max(0,LV));
+ setTimeout(()=>{i++;next()},right?1700:1400);
+}
+function end(){
+ clearInterval(tmr);show(2);const vs=CFG.m=="v";
+ const r=ok/Math.max(1,i),n=r>=.9?3:r>=.6?2:r>=.3?1:0;
+ $("stars").innerHTML=[0,1,2].map(k=>`<span style="animation-delay:${k*.35+.2}s">${k<n?"⭐":"☆"}</span>`).join("");
+ const tot=vs?Math.max(...V):score,el=$("fs"),t0=performance.now();
+ (function c(t){const p=Math.min(1,(t-t0)/1200);el.textContent=Math.round(tot*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(c)})(t0);
+ if(vs)$("fd").textContent=V[0]==V[1]?"🤝 Durang!":`🏆 ${V[0]>V[1]?1:2}-o’yinchi g’olib! (${V[0]} : ${V[1]})`;
+ else{const old=lvl(xp);xp+=score;LS.s("xp",xp);const t=LS.g("top",[]);t.push([score,new Date().toLocaleDateString()]);t.sort((a,b)=>b[0]-a[0]);LS.s("top",t.slice(0,5));
+  $("fd").textContent=`${i} savoldan ${ok} tasi to’g’ri (${Math.round(r*100)}%)`+(LV<=0?" • jonlar tugadi 💔":"")+` • Daraja: ${lvl(xp)}`+(lvl(xp)!=old?" 🎉 Yangi daraja!":"")}
+ $("lb").innerHTML=vs?"":lbHtml();
+ if(n>=2||vs){boom(null,true);snd.fan()}
+}
+</script>
+</body>
+</html>
